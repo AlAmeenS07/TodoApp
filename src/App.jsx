@@ -115,7 +115,7 @@ function App() {
       confirmButtonText: "Yes, finish it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        setTasks(tasks.filter((elem,i)=> i !== index));
+        setTasks(tasks.map((elem,i)=> i == index ? {...elem , completed : true} : elem));
         swal.fire("", "Your task has been Completed.", "success");
         toast.success("Task Completed successfully")
       }
@@ -136,7 +136,7 @@ function App() {
         </div>
 
         <ol>
-          {tasks.map((task, index) => <li key={index} style={{backgroundColor : task.overdue ? "rgba(255, 8, 8, 0.57)" : "rgba(213, 238, 245, 0.84)" , color : task.overdue? "white" : "black" }}> <span className='text'>
+          {tasks.map((task, index) => <li key={index} style={{backgroundColor : task.completed ? "lightgreen" : task.overdue ? "rgba(255, 8, 8, 0.57)" : "rgba(213, 238, 245, 0.84)" , color :task.completed ? "black" : task.overdue? "white" : "black" }}> <span className='text'>
               {task.text} <br />
               <small style={{fontSize : "15px" , margin : "0"}}>Deadline : {new Date(task.deadline).toLocaleTimeString()}</small>
           </span>
